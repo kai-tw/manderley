@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the app
+        run: |
+          set -o pipefail
+          xcodebuild build -project Manderley.xcodeproj -scheme Manderley \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath "$RUNNER_TEMP/build" CODE_SIGNING_ALLOWED=NO | grep -E 'error:|warning: .*Manderley|BUILD'
+      - name: Test the package
+        working-directory: Packages/ManderleyKit
+        run: |
+          set -o pipefail
+          device=$(xcrun simctl list devices available -j \
+            | jq -r '[.devices[][] | select(.name | startswith("iPhone"))][0].udid')
+          xcodebuild test -scheme ManderleyKit -destination "id=$device" \
+            -derivedDataPath "$RUNNER_TEMP/test" | grep -E 'error:|✘|Test run|TEST'
