@@ -6,16 +6,20 @@ import rootshellVNC
 /// the presentation layer, which must never connect or disconnect it.
 @MainActor
 public final class VNCRemoteSessionService: RemoteSessionService {
-    /// Apple SRP only: it never sends the password, and it proves that the
-    /// server knows it. Every other login type is refused.
+    /// SRP inside Apple's login type 33, as Apple's own client uses it. It never
+    /// sends the password, and it proves that the server knows it. Every other
+    /// login type is refused, and nothing falls back to type 33's plain mode,
+    /// which would send the encrypted password to an unverified server.
     public static var configuration: VNCConfiguration {
-        VNCConfiguration(
+        var configuration = VNCConfiguration(
             videoQualityMode: .standard,
             displaySizingMode: .remoteDisplay,
             displayMode: .oneDisplay,
             enableRemoteAudio: false,
-            securityPolicy: .appleSRP
+            securityPolicy: .macAuthentication
         )
+        configuration.requiresSRPForMacAuthentication = true
+        return configuration
     }
 
     private let session: VNCSession

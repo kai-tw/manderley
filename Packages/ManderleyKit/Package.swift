@@ -13,7 +13,11 @@ let package = Package(
     ],
     dependencies: [
         // Pinned: 0.1.x may change its API. Repeat the login and encryption checks before upgrading.
-        .package(url: "https://github.com/kitknox/rootshell-vnc.git", exact: "0.1.62")
+        // This is upstream pull request 38, which adds the SRP login that a Mac accepts.
+        // Go back to an exact release once one contains it.
+        .package(
+            url: "https://github.com/kitknox/rootshell-vnc.git",
+            revision: "ee642a7444bc41c564b8ef787264d59290a1cb3c")
     ],
     targets: [
         .target(name: "ManderleyDomain"),

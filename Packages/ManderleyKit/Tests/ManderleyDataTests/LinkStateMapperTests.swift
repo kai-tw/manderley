@@ -28,8 +28,10 @@ struct LinkStateMapperTests {
         #expect(map(.failed("no route")) == .closed(.failed("no route")))
     }
 
-    @Test @MainActor func onlyAppleSRPIsAllowed() {
-        #expect(VNCRemoteSessionService.configuration.securityPolicy == .appleSRP)
-        #expect(VNCRemoteSessionService.configuration.videoQualityMode == .standard)
+    @Test @MainActor func onlySRPLoginIsAllowed() {
+        let configuration = VNCRemoteSessionService.configuration
+        #expect(configuration.securityPolicy == .macAuthentication)
+        #expect(configuration.requiresSRPForMacAuthentication)
+        #expect(configuration.videoQualityMode == .standard)
     }
 }
