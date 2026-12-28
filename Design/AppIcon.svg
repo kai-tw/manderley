@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="base" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1d1546"/><stop offset=".5" stop-color="#0d0926"/><stop offset="1" stop-color="#0a071c"/>
+    </linearGradient>
+    <linearGradient id="beam" gradientUnits="userSpaceOnUse" x1="150" y1="330" x2="760" y2="60">
+      <stop offset="0" stop-color="#432d96" stop-opacity=".8"/><stop offset=".5" stop-color="#2c1f6c" stop-opacity=".6"/><stop offset="1" stop-color="#17103a" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="wedge" gradientUnits="userSpaceOnUse" x1="0" y1="180" x2="0" y2="1000">
+      <stop offset="0" stop-color="#05030f"/><stop offset=".45" stop-color="#07051a" stop-opacity=".9"/><stop offset="1" stop-color="#0a0722" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="glow" gradientUnits="userSpaceOnUse" cx="-20" cy="1310" r="640">
+      <stop offset="0" stop-color="#6d45e6"/><stop offset=".35" stop-color="#4a2fb0" stop-opacity=".85"/><stop offset="1" stop-color="#1b1348" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glassA" gradientUnits="userSpaceOnUse" x1="433" y1="700" x2="953" y2="450">
+      <stop offset="0" stop-color="#5a3fc0" stop-opacity=".03"/><stop offset=".55" stop-color="#5a3fc0" stop-opacity=".12"/><stop offset="1" stop-color="#6a4bd8" stop-opacity=".42"/>
+    </linearGradient>
+    <linearGradient id="glassB" gradientUnits="userSpaceOnUse" x1="520" y1="860" x2="1065" y2="420">
+      <stop offset="0" stop-color="#5a3fc0" stop-opacity=".04"/><stop offset=".5" stop-color="#4f36b0" stop-opacity=".16"/><stop offset="1" stop-color="#7a5aec" stop-opacity=".46"/>
+    </linearGradient>
+    <linearGradient id="edgeA" gradientUnits="userSpaceOnUse" x1="433" y1="0" x2="953" y2="0">
+      <stop offset="0" stop-color="#7a5ce0" stop-opacity=".06"/><stop offset=".5" stop-color="#7a5ce0" stop-opacity=".6"/><stop offset="1" stop-color="#8f73ee"/>
+    </linearGradient>
+    <linearGradient id="edgeB" gradientUnits="userSpaceOnUse" x1="490" y1="0" x2="1065" y2="0">
+      <stop offset="0" stop-color="#7a5ce0" stop-opacity="0"/><stop offset=".5" stop-color="#7a5ce0" stop-opacity=".6"/><stop offset="1" stop-color="#8468e4"/>
+    </linearGradient>
+    <linearGradient id="fadeDown" gradientUnits="userSpaceOnUse" x1="0" y1="170" x2="0" y2="1140">
+      <stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity=".35"/>
+    </linearGradient>
+    <mask id="maskA" maskUnits="userSpaceOnUse" x="400" y="140" width="720" height="1040"><rect x="400" y="140" width="720" height="1040" fill="url(#fadeDown)"/></mask>
+    <linearGradient id="face" gradientUnits="userSpaceOnUse" x1="215" y1="400" x2="400" y2="960">
+      <stop offset="0" stop-color="#f6f3fb"/><stop offset=".4" stop-color="#d3cbe6"/><stop offset="1" stop-color="#9582cf"/>
+    </linearGradient>
+    <linearGradient id="fold" gradientUnits="userSpaceOnUse" x1="540" y1="590" x2="540" y2="811">
+      <stop offset="0" stop-color="#a99bd0"/><stop offset="1" stop-color="#6a56ab"/>
+    </linearGradient>
+    <linearGradient id="pane" gradientUnits="userSpaceOnUse" x1="575" y1="700" x2="708" y2="520">
+      <stop offset="0" stop-color="#3a2882" stop-opacity=".75"/><stop offset="1" stop-color="#4c37a4" stop-opacity=".8"/>
+    </linearGradient>
+    <linearGradient id="stem" gradientUnits="userSpaceOnUse" x1="760" y1="400" x2="740" y2="960">
+      <stop offset="0" stop-color="#e9e4f5"/><stop offset=".45" stop-color="#b9add9"/><stop offset="1" stop-color="#7560b8"/>
+    </linearGradient>
+    <linearGradient id="arrow" gradientUnits="userSpaceOnUse" x1="830" y1="775" x2="930" y2="960">
+      <stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#ebe6f7"/><stop offset="1" stop-color="#b6a6e2"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#04020c" flood-opacity=".6"/></filter>
+  </defs>
+
+  <!-- Artwork units; the transform centres them on the 1024 canvas. -->
+  <g transform="translate(512 512) scale(.82) translate(-631 -655)">
+    <g id="background">
+      <rect x="-20" y="0" width="1310" height="1310" fill="url(#base)"/>
+      <path d="M-20 0H1290V60L640 547L-20 170Z" fill="url(#beam)"/>
+      <path d="M-20 170L640 547V1016L-20 1310Z" fill="url(#wedge)"/>
+      <path d="M-20 700L640 700V1016L262 1310H-20Z" fill="url(#glow)"/>
+      <path d="M640 1016L1290 1310H262Z" fill="#070516" opacity=".55"/>
+    </g>
+    <g id="panels" stroke-linejoin="round">
+      <g mask="url(#maskA)">
+        <path d="M437 390L938 182Q953 176 953 192V1115Q953 1131 938 1124.5L437 908Z" fill="url(#glassA)" stroke="url(#edgeA)" stroke-width="11"/>
+      </g>
+      <path d="M490 531L1049 311Q1064 305 1064 321V1074Q1064 1090 1049 1084L490 872Z" fill="url(#glassB)" stroke="url(#edgeB)" stroke-width="11"/>
+    </g>
+    <g id="letter" filter="url(#shadow)">
+      <path d="M575 577L708 472V628L575 748Z" fill="url(#pane)"/>
+      <path d="M511 627L575 577V748L511 811Z" fill="url(#fold)"/>
+      <path d="M708 471L796 401V961L708 910Z" fill="url(#stem)"/>
+      <path d="M192 401L511 627V811L310 628V912L192 963Z" fill="url(#face)"/>
+      <path d="M511 627L796 401V413L511 640Z" fill="#f4f0fc"/>
+      <path d="M194 404L511 629" stroke="#fff" stroke-width="4" opacity=".9"/>
+    </g>
+    <path id="pointer" filter="url(#shadow)" transform="translate(827 770) scale(1.12) translate(-827 -770)" d="M827 770L957 880L905 885L944 950L922 963L882 897L845 938Z" fill="url(#arrow)" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+  </g>
+</svg>
