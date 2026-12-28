@@ -3,7 +3,7 @@ import SwiftUI
 
 struct RemoteSessionView<RemoteScreen: View>: View {
     @State var viewModel: RemoteSessionViewModel
-    let remoteScreen: () -> RemoteScreen
+    let remoteScreen: (PointerMode) -> RemoteScreen
 
     @State private var attempt = 0
     @Environment(\.dismiss) private var dismiss
@@ -25,8 +25,9 @@ struct RemoteSessionView<RemoteScreen: View>: View {
                         }
                     }
                     if viewModel.phase == .active {
-                        ToolbarItem(placement: .primaryAction) {
+                        ToolbarItemGroup(placement: .primaryAction) {
                             Label { Text("Encrypted", bundle: .module) } icon: { Image(systemName: "lock.fill") }
+                            pointerMenu
                         }
                     }
                 }
@@ -38,10 +39,29 @@ struct RemoteSessionView<RemoteScreen: View>: View {
         }
     }
 
+    private var pointerMenu: some View {
+        Menu {
+            Picker(selection: $viewModel.pointerMode) {
+                ForEach(PointerMode.allCases, id: \.self) { mode in
+                    Label { mode.title } icon: { Image(systemName: mode.symbol) }
+                        .tag(mode)
+                }
+            } label: {
+                Text("Pointer", bundle: .module)
+            }
+        } label: {
+            Label {
+                Text("Pointer", bundle: .module)
+            } icon: {
+                Image(systemName: viewModel.pointerMode.symbol)
+            }
+        }
+    }
+
     @ViewBuilder private var content: some View {
         switch viewModel.phase {
         case .active:
-            remoteScreen()
+            remoteScreen(viewModel.pointerMode)
         case .connecting:
             ProgressView { Text("Connecting…", bundle: .module) }
         case .reconnecting(let attempt):
@@ -59,6 +79,22 @@ struct RemoteSessionView<RemoteScreen: View>: View {
                 Button { attempt += 1 } label: { Text("Try Again", bundle: .module) }
                     .buttonStyle(.borderedProminent)
             }
+        }
+    }
+}
+
+private extension PointerMode {
+    var title: Text {
+        switch self {
+        case .trackpad: Text("Trackpad", bundle: .module)
+        case .direct: Text("Direct Touch", bundle: .module)
+        }
+    }
+
+    var symbol: String {
+        switch self {
+        case .trackpad: "rectangle.and.hand.point.up.left"
+        case .direct: "hand.point.up.left"
         }
     }
 }

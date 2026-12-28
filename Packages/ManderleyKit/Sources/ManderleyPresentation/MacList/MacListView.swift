@@ -10,13 +10,13 @@ public struct MacListView<RemoteScreen: View>: View {
 
     private let makeEditor: (SavedMac?) -> MacEditorViewModel
     private let makeSession: (SavedMac) -> RemoteSessionViewModel
-    private let remoteScreen: () -> RemoteScreen
+    private let remoteScreen: (PointerMode) -> RemoteScreen
 
     public init(
         viewModel: MacListViewModel,
         makeEditor: @escaping (SavedMac?) -> MacEditorViewModel,
         makeSession: @escaping (SavedMac) -> RemoteSessionViewModel,
-        @ViewBuilder remoteScreen: @escaping () -> RemoteScreen
+        @ViewBuilder remoteScreen: @escaping (PointerMode) -> RemoteScreen
     ) {
         _viewModel = State(initialValue: viewModel)
         self.makeEditor = makeEditor

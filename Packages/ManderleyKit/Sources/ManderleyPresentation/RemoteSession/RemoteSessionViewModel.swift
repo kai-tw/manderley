@@ -5,14 +5,19 @@ import Observation
 public final class RemoteSessionViewModel: Identifiable {
     public let mac: SavedMac
     public private(set) var phase: SessionPhase = .connecting
+    public var pointerMode: PointerMode
 
     private let connectToMac: ConnectToMacUseCase
     private let session: any RemoteSessionService
 
     public init(
-        mac: SavedMac, connectToMac: ConnectToMacUseCase, session: any RemoteSessionService
+        mac: SavedMac,
+        pointerMode: PointerMode,
+        connectToMac: ConnectToMacUseCase,
+        session: any RemoteSessionService
     ) {
         self.mac = mac
+        self.pointerMode = pointerMode
         self.connectToMac = connectToMac
         self.session = session
     }

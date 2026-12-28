@@ -2,6 +2,7 @@ import Foundation
 import ManderleyData
 import ManderleyDomain
 import ManderleyPresentation
+import UIKit
 import rootshellVNC
 
 /// The only place that joins the layers. It gives one `VNCSession` to the data
@@ -34,11 +35,12 @@ final class AppDependencies {
     func makeSession(for mac: SavedMac) -> RemoteSessionViewModel {
         RemoteSessionViewModel(
             mac: mac,
+            pointerMode: .standard(for: UIDevice.current.userInterfaceIdiom),
             connectToMac: ConnectToMacUseCase(passwords: passwords, session: session),
             session: session)
     }
 
-    func makeRemoteScreen() -> VNCRemoteScreenView {
-        VNCRemoteScreenView(session: vncSession)
+    func makeRemoteScreen(pointerMode: PointerMode) -> VNCRemoteScreenView {
+        VNCRemoteScreenView(session: vncSession, pointerMode: pointerMode)
     }
 }

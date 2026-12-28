@@ -51,6 +51,16 @@
         }
       }
     },
+    "Direct Touch": {
+      "localizations": {
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "直接點按"
+          }
+        }
+      }
+    },
     "Disconnected": {
       "localizations": {
         "zh-Hant": {
@@ -171,6 +181,16 @@
         }
       }
     },
+    "Pointer": {
+      "localizations": {
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "游標"
+          }
+        }
+      }
+    },
     "Port": {
       "localizations": {
         "zh-Hant": {
@@ -221,26 +241,6 @@
         }
       }
     },
-    "The Mac did not encrypt the connection, so it was closed.": {
-      "localizations": {
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mac 沒有加密這次連線，所以已經中斷。"
-          }
-        }
-      }
-    },
-    "The Mac rejected the user name or password.": {
-      "localizations": {
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mac 不接受這組使用者名稱或密碼。"
-          }
-        }
-      }
-    },
     "The connection failed. Check that Screen Sharing is on and that this app may use the local network. %@": {
       "localizations": {
         "zh-Hant": {
@@ -271,12 +271,42 @@
         }
       }
     },
+    "The Mac did not encrypt the connection, so it was closed.": {
+      "localizations": {
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mac 沒有加密這次連線，所以已經中斷。"
+          }
+        }
+      }
+    },
+    "The Mac rejected the user name or password.": {
+      "localizations": {
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mac 不接受這組使用者名稱或密碼。"
+          }
+        }
+      }
+    },
     "There is no saved password for this Mac. Edit the Mac and enter it again.": {
       "localizations": {
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
             "value": "這台 Mac 沒有儲存密碼。請編輯 Mac，重新輸入密碼。"
+          }
+        }
+      }
+    },
+    "Trackpad": {
+      "localizations": {
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "觸控板"
           }
         }
       }
