@@ -25,6 +25,10 @@ public struct VNCRemoteScreenView: View {
         RemoteDesktopView(
             session: session,
             keyboardCapture: keyboard.capture,
+            // These edges place the text that an input method is composing. The
+            // picture already lies inside the safe area and above the keyboard,
+            // so keeping clear of any edge again would push that text off it.
+            hudSafeAreaEdges: [],
             initialPointerMode: RemotePointerMode(viewModel.pointerMode),
             hostOwnsRecoveryChrome: true
         )
@@ -40,6 +44,11 @@ public struct VNCRemoteScreenView: View {
         .onChange(of: keyboard.capture.softwareKeyboardRequested) { _, isShown in
             keyboard.setShown(isShown)
             viewModel.isKeyboardShown = isShown
+        }
+        .onReceive(
+            NotificationCenter.default.publisher(for: UIResponder.keyboardDidShowNotification)
+        ) { _ in
+            keyboard.didAppear()
         }
         .onChange(of: scenePhase) { old, _ in
             if old == .active { viewModel.clipboard.markSeen(UIPasteboard.general.changeCount) }
@@ -79,6 +88,7 @@ private final class RemoteKeyboard {
     let bar = KeyBarViewModel()
 
     private lazy var accessory = KeyBarInputView(viewModel: bar)
+    private var needsLayout = false
 
     init(session: VNCSession) {
         let keys = KeyboardInputHandler(
@@ -100,11 +110,22 @@ private final class RemoteKeyboard {
     func setShown(_ isShown: Bool) {
         if (capture.inputViews.accessory != nil) != isShown {
             capture.inputViews = VNCKeyboardInputViews(accessory: isShown ? accessory : nil)
+            needsLayout = isShown
         }
         if capture.softwareKeyboardRequested != isShown {
             capture.softwareKeyboardRequested = isShown
         }
         if !isShown { bar.reset() }
+    }
+
+    /// As the keyboard slides in, UIKit first reports it too short by the height
+    /// of the bottom safe area, which leaves the bar covering part of the
+    /// picture. Loading the bar once more corrects that.
+    func didAppear() {
+        guard needsLayout else { return }
+        needsLayout = false
+        accessory.invalidateIntrinsicContentSize()
+        capture.inputViews = VNCKeyboardInputViews(accessory: accessory)
     }
 }
 
