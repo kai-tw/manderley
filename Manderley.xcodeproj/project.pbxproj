@@ -1,0 +1,229 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+		4D414E44000000000000000C /* ManderleyKit in Frameworks */ = {isa = PBXBuildFile; productRef = 4D414E44000000000000000B; };
+		4D414E440000000000000006 /* Manderley.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Manderley.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		4D414E440000000000000014 /* Shared.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Shared.xcconfig; sourceTree = "<group>"; };
+		4D414E440000000000000004 /* Manderley */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Manderley;
+			sourceTree = "<group>";
+		};
+		4D414E440000000000000013 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				4D414E440000000000000014,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+		4D414E440000000000000003 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				4D414E440000000000000006,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		4D414E440000000000000002 = {
+			isa = PBXGroup;
+			children = (
+				4D414E440000000000000004,
+				4D414E440000000000000013,
+				4D414E440000000000000003,
+			);
+			sourceTree = "<group>";
+		};
+		4D414E440000000000000007 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4D414E440000000000000008 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4D414E44000000000000000C,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4D414E440000000000000009 = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4D414E440000000000000005 /* Manderley */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4D414E44000000000000000E;
+			buildPhases = (
+				4D414E440000000000000007,
+				4D414E440000000000000008,
+				4D414E440000000000000009,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				4D414E440000000000000004,
+			);
+			name = Manderley;
+			packageProductDependencies = (
+				4D414E44000000000000000B,
+			);
+			productName = Manderley;
+			productReference = 4D414E440000000000000006;
+			productType = "com.apple.product-type.application";
+		};
+		4D414E440000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastUpgradeCheck = 2600;
+			};
+			buildConfigurationList = 4D414E44000000000000000D;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+				"zh-Hant",
+			);
+			mainGroup = 4D414E440000000000000002;
+			packageReferences = (
+				4D414E44000000000000000A,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 4D414E440000000000000003;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				4D414E440000000000000005,
+			);
+		};
+		4D414E44000000000000000F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 4D414E440000000000000014;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.0;
+				ENABLE_TESTABILITY = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		4D414E440000000000000010 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 4D414E440000000000000014;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.0;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		4D414E440000000000000011 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Manderley;
+				INFOPLIST_KEY_NSFaceIDUsageDescription = "Verify that it’s you before using a Mac’s password.";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Connect to your Mac on this network.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = net.kaiwu.manderley;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		4D414E440000000000000012 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Manderley;
+				INFOPLIST_KEY_NSFaceIDUsageDescription = "Verify that it’s you before using a Mac’s password.";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Connect to your Mac on this network.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = net.kaiwu.manderley;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		4D414E44000000000000000D = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4D414E44000000000000000F,
+				4D414E440000000000000010,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		4D414E44000000000000000E = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4D414E440000000000000011,
+				4D414E440000000000000012,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		4D414E44000000000000000A /* ManderleyKit */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/ManderleyKit;
+		};
+		4D414E44000000000000000B /* ManderleyKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ManderleyKit;
+		};
+	};
+	rootObject = 4D414E440000000000000001;
+}
