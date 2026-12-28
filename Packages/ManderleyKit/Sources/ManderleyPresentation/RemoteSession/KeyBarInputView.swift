@@ -7,6 +7,8 @@ final class KeyBarInputView: UIInputView {
         super.init(
             frame: CGRect(x: 0, y: 0, width: 0, height: KeyBarView.height),
             inputViewStyle: .keyboard)
+        // The keyboard style alone lets the remote picture show through the keys.
+        backgroundColor = .secondarySystemBackground
         allowsSelfSizing = true
         autoresizingMask = [.flexibleWidth, .flexibleHeight]
 

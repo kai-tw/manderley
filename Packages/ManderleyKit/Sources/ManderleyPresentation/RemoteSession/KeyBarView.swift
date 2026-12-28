@@ -7,25 +7,23 @@ struct KeyBarView: View {
     let viewModel: KeyBarViewModel
 
     var body: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 6) {
-                key(.escape)
-                key(.tab)
-                ForEach(ModifierKey.allCases, id: \.self, content: modifier)
-                key(.left)
-                key(.up)
-                key(.down)
-                key(.right)
-                Button {
-                    viewModel.sendClipboard()
-                } label: {
-                    KeyCap(isOn: false) { Image(systemName: "doc.on.clipboard") }
-                }
-                .accessibilityLabel(Text("Send Clipboard to Mac", bundle: .module))
+        HStack(spacing: 5) {
+            key(.escape)
+            key(.tab)
+            ForEach(ModifierKey.allCases, id: \.self) { modifierKey($0) }
+            key(.left)
+            key(.up)
+            key(.down)
+            key(.right)
+            Button {
+                viewModel.sendClipboard()
+            } label: {
+                KeyCap(isOn: false) { Image(systemName: "doc.on.clipboard") }
             }
-            .padding(.horizontal, 8)
+            .accessibilityLabel(Text("Send Clipboard to Mac", bundle: .module))
         }
-        .scrollBounceBehavior(.basedOnSize, axes: .horizontal)
+        .padding(.horizontal, 6)
+        .frame(maxWidth: .infinity)
         .buttonStyle(.plain)
         .frame(height: Self.height)
         // Larger type would push keys off a narrow phone.
@@ -42,7 +40,7 @@ struct KeyBarView: View {
         .accessibilityLabel(key.name)
     }
 
-    private func modifier(_ key: ModifierKey) -> some View {
+    private func modifierKey(_ key: ModifierKey) -> some View {
         let state = viewModel.modifiers[key]
         return Button {
             viewModel.tap(key)
@@ -63,7 +61,9 @@ private struct KeyCap<Content: View>: View {
     var body: some View {
         content
             .font(.body)
-            .frame(minWidth: 36, minHeight: 36)
+            .lineLimit(1)
+            // Narrow enough for all keys to fit the smallest phone.
+            .frame(minWidth: 22, maxWidth: 48, minHeight: 38)
             .foregroundStyle(isOn ? AnyShapeStyle(.white) : AnyShapeStyle(.primary))
             .background(
                 isOn ? AnyShapeStyle(.tint) : AnyShapeStyle(.fill.secondary),
