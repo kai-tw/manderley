@@ -11,6 +11,7 @@ public struct VNCRemoteScreenView: View {
     /// The library's view takes a new pointer mode only through this object.
     @State private var controls = VNCDesktopControls()
     @State private var keyboard: RemoteKeyboard
+    @State private var keyboardOverlap: CGFloat = 0
     @State private var clipboard: VNCClipboardSynchronizer?
     @Environment(\.scenePhase) private var scenePhase
 
@@ -21,19 +22,24 @@ public struct VNCRemoteScreenView: View {
     }
 
     public var body: some View {
-        // The library's own menu offers features that this app leaves out.
-        RemoteDesktopView(
-            session: session,
-            keyboardCapture: keyboard.capture,
-            // These edges place the text that an input method is composing. The
-            // picture already lies inside the safe area and above the keyboard,
-            // so keeping clear of any edge again would push that text off it.
-            hudSafeAreaEdges: [],
-            initialPointerMode: RemotePointerMode(viewModel.pointerMode),
-            hostOwnsRecoveryChrome: true
-        )
-        .hidesHUD(true)
-        .desktopControls(controls)
+        SafeAreaFreeView {
+            // The library's own menu offers features that this app leaves out.
+            RemoteDesktopView(
+                session: session,
+                keyboardCapture: keyboard.capture,
+                keyboardAvoidanceMode: .hostManaged,
+                // These edges place the text that an input method is composing. The
+                // picture already lies inside the safe area and above the keyboard,
+                // so keeping clear of any edge again would push that text off it.
+                hudSafeAreaEdges: [],
+                initialPointerMode: RemotePointerMode(viewModel.pointerMode),
+                hostOwnsRecoveryChrome: true
+            )
+            .hidesHUD(true)
+            .desktopControls(controls)
+        }
+        .padding(.bottom, keyboardOverlap)
+        .background { KeyboardOverlapReader(keyBar: keyboard.accessory, overlap: $keyboardOverlap) }
         .onChange(of: viewModel.pointerMode) { _, mode in
             controls.setPointerMode(RemotePointerMode(mode))
         }
@@ -44,11 +50,6 @@ public struct VNCRemoteScreenView: View {
         .onChange(of: keyboard.capture.softwareKeyboardRequested) { _, isShown in
             keyboard.setShown(isShown)
             viewModel.isKeyboardShown = isShown
-        }
-        .onReceive(
-            NotificationCenter.default.publisher(for: UIResponder.keyboardDidShowNotification)
-        ) { _ in
-            keyboard.didAppear()
         }
         .onChange(of: scenePhase) { old, _ in
             if old == .active { viewModel.clipboard.markSeen(UIPasteboard.general.changeCount) }
@@ -87,8 +88,7 @@ private final class RemoteKeyboard {
     let capture = VNCKeyboardCapture()
     let bar = KeyBarViewModel()
 
-    private lazy var accessory = KeyBarInputView(viewModel: bar)
-    private var needsLayout = false
+    private(set) lazy var accessory = KeyBarInputView(viewModel: bar)
 
     init(session: VNCSession) {
         let keys = KeyboardInputHandler(
@@ -110,22 +110,11 @@ private final class RemoteKeyboard {
     func setShown(_ isShown: Bool) {
         if (capture.inputViews.accessory != nil) != isShown {
             capture.inputViews = VNCKeyboardInputViews(accessory: isShown ? accessory : nil)
-            needsLayout = isShown
         }
         if capture.softwareKeyboardRequested != isShown {
             capture.softwareKeyboardRequested = isShown
         }
         if !isShown { bar.reset() }
-    }
-
-    /// As the keyboard slides in, UIKit first reports it too short by the height
-    /// of the bottom safe area, which leaves the bar covering part of the
-    /// picture. Loading the bar once more corrects that.
-    func didAppear() {
-        guard needsLayout else { return }
-        needsLayout = false
-        accessory.invalidateIntrinsicContentSize()
-        capture.inputViews = VNCKeyboardInputViews(accessory: accessory)
     }
 }
 
