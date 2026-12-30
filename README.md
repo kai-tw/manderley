@@ -2,7 +2,7 @@
 
 Control your Mac from an iPhone or iPad. Manderley connects to the Screen Sharing that is built into macOS, so there is nothing to install on the Mac.
 
-**Status:** in development, not released yet.
+**Status:** in development, not released yet. [TODO.md](TODO.md) lists what is left.
 
 ## Security
 
