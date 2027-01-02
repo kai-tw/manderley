@@ -11,8 +11,8 @@ struct ManderleyApp: App {
                 viewModel: dependencies.makeMacList(),
                 makeEditor: dependencies.makeEditor,
                 makeSession: dependencies.makeSession
-            ) { pointerMode in
-                dependencies.makeRemoteScreen(pointerMode: pointerMode)
+            ) { viewModel in
+                dependencies.makeRemoteScreen(for: viewModel)
             }
         }
     }

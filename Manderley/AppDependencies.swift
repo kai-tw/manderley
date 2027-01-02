@@ -40,7 +40,7 @@ final class AppDependencies {
             session: session)
     }
 
-    func makeRemoteScreen(pointerMode: PointerMode) -> VNCRemoteScreenView {
-        VNCRemoteScreenView(session: vncSession, pointerMode: pointerMode)
+    func makeRemoteScreen(for viewModel: RemoteSessionViewModel) -> VNCRemoteScreenView {
+        VNCRemoteScreenView(session: vncSession, viewModel: viewModel)
     }
 }

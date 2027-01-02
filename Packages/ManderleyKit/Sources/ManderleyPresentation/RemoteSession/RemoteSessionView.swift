@@ -3,7 +3,7 @@ import SwiftUI
 
 struct RemoteSessionView<RemoteScreen: View>: View {
     @State var viewModel: RemoteSessionViewModel
-    let remoteScreen: (PointerMode) -> RemoteScreen
+    let remoteScreen: (RemoteSessionViewModel) -> RemoteScreen
 
     @State private var attempt = 0
     @Environment(\.dismiss) private var dismiss
@@ -28,6 +28,7 @@ struct RemoteSessionView<RemoteScreen: View>: View {
                         ToolbarItemGroup(placement: .primaryAction) {
                             Label { Text("Encrypted", bundle: .module) } icon: { Image(systemName: "lock.fill") }
                             pointerMenu
+                            keyboardButton
                         }
                     }
                 }
@@ -36,6 +37,22 @@ struct RemoteSessionView<RemoteScreen: View>: View {
         .task(id: attempt) { await viewModel.connect() }
         .onChange(of: viewModel.phase) { _, phase in
             if phase == .ended(.closedByUser) { dismiss() }
+        }
+    }
+
+    private var keyboardButton: some View {
+        Button {
+            viewModel.isKeyboardShown.toggle()
+        } label: {
+            if viewModel.isKeyboardShown {
+                Label {
+                    Text("Hide Keyboard", bundle: .module)
+                } icon: {
+                    Image(systemName: "keyboard.chevron.compact.down")
+                }
+            } else {
+                Label { Text("Show Keyboard", bundle: .module) } icon: { Image(systemName: "keyboard") }
+            }
         }
     }
 
@@ -61,7 +78,7 @@ struct RemoteSessionView<RemoteScreen: View>: View {
     @ViewBuilder private var content: some View {
         switch viewModel.phase {
         case .active:
-            remoteScreen(viewModel.pointerMode)
+            remoteScreen(viewModel)
         case .connecting:
             ProgressView { Text("Connecting…", bundle: .module) }
         case .reconnecting(let attempt):

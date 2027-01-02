@@ -6,6 +6,10 @@ public final class RemoteSessionViewModel: Identifiable {
     public let mac: SavedMac
     public private(set) var phase: SessionPhase = .connecting
     public var pointerMode: PointerMode
+    public var isKeyboardShown = false
+
+    /// Outlives the picture, which goes away during a reconnect.
+    @ObservationIgnored var clipboard = ClipboardTracker()
 
     private let connectToMac: ConnectToMacUseCase
     private let session: any RemoteSessionService

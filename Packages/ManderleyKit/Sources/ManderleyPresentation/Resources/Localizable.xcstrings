@@ -71,6 +71,16 @@
         }
       }
     },
+    "Down Arrow": {
+      "localizations": {
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "向下鍵"
+          }
+        }
+      }
+    },
     "Edit": {
       "localizations": {
         "zh-Hant": {
@@ -101,12 +111,42 @@
         }
       }
     },
+    "Hide Keyboard": {
+      "localizations": {
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "隱藏鍵盤"
+          }
+        }
+      }
+    },
     "IP address or host name": {
       "localizations": {
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
             "value": "IP 位址或主機名稱"
+          }
+        }
+      }
+    },
+    "Left Arrow": {
+      "localizations": {
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "向左鍵"
+          }
+        }
+      }
+    },
+    "Locked": {
+      "localizations": {
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已鎖定"
           }
         }
       }
@@ -161,12 +201,32 @@
         }
       }
     },
+    "Off": {
+      "localizations": {
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "關閉"
+          }
+        }
+      }
+    },
     "OK": {
       "localizations": {
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
             "value": "好"
+          }
+        }
+      }
+    },
+    "On for the next key": {
+      "localizations": {
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用於下一個按鍵"
           }
         }
       }
@@ -211,6 +271,16 @@
         }
       }
     },
+    "Right Arrow": {
+      "localizations": {
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "向右鍵"
+          }
+        }
+      }
+    },
     "Save": {
       "localizations": {
         "zh-Hant": {
@@ -221,12 +291,32 @@
         }
       }
     },
+    "Send Clipboard to Mac": {
+      "localizations": {
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "將剪貼簿傳到 Mac"
+          }
+        }
+      }
+    },
     "Set a passcode on this device first, so that the password can be protected.": {
       "localizations": {
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
             "value": "請先替這台裝置設定密碼，才能保護 Mac 密碼。"
+          }
+        }
+      }
+    },
+    "Show Keyboard": {
+      "localizations": {
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "顯示鍵盤"
           }
         }
       }
@@ -317,6 +407,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "再試一次"
+          }
+        }
+      }
+    },
+    "Up Arrow": {
+      "localizations": {
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "向上鍵"
           }
         }
       }
