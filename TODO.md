@@ -13,7 +13,8 @@ What is left before version 1.0. Remove an item in the pull request that finishe
 
 ## Known issues
 
-- [ ] Chinese punctuation can stay underlined on the Mac until Return is pressed. The likely cause is that the Mac's own Chinese input method takes it; choosing the ABC input source on the Mac may avoid it. Not confirmed.
+- [ ] `，`, `。`, `、` and corner brackets stay underlined on a Mac that uses the Zhuyin input method, and the next Chinese text is lost until Return is pressed. macOS looks each character up in the current keyboard layout: one that is found is replayed as a key press, which the input method then holds; any other is typed as text. Found by reading macOS 27.3's code and replaying both paths in a test window, not over a live connection. Choosing ABC on the Mac did not help in one test; the reason is not known.
+- [ ] Characters above U+FFFF, such as most emoji, are probably dropped by the Mac. Seen in macOS 27.3's code only.
 - [ ] Rotating the device closes the keyboard.
 - [ ] Hiding the keyboard while composing leaves the unfinished text on the picture.
 
